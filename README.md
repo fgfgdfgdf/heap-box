@@ -15,21 +15,6 @@
   <img src="docs/screenshots/json.png" alt="JSON 工具" width="860">
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/timestamp.png" alt="时间戳转换" width="420">
-  <img src="docs/screenshots/base64.png" alt="Base64 编解码" width="420">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/url.png" alt="URL 编解码" width="420">
-  <img src="docs/screenshots/hash.png" alt="哈希计算" width="420">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/regex.png" alt="正则测试" width="420">
-  <img src="docs/screenshots/cron.png" alt="Cron 计算" width="420">
-</p>
-
 ## 技术栈
 
 - **桌面壳**：Rust 2021 + Tauri 2，发布配置启用 LTO、`strip`、`opt-level = "s"`，兼顾体积与启动速度
