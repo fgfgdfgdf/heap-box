@@ -11,6 +11,7 @@ import * as urlTool from './tools/url.js';
 import * as regexTool from './tools/regex.js';
 import * as hashTool from './tools/hash.js';
 import * as cronTool from './tools/cron.js';
+import * as portsTool from './tools/ports.js';
 
 export const tools = [
   {
@@ -68,5 +69,13 @@ export const tools = [
     icon: 'calendar',
     view: cronTool.view,
     mount: cronTool.mount,
+  },
+  {
+    id: 'ports',
+    name: '端口占用',
+    desc: '查询本机端口占用与进程名，可复制关闭命令',
+    icon: 'network',
+    view: portsTool.view,
+    mount: portsTool.mount,
   },
 ];

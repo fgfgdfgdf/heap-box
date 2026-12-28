@@ -1,0 +1,140 @@
+/* ============================================================
+   端口占用页：只读查询表格 + 复制关闭命令
+   ============================================================ */
+.ports-page {
+  gap: 10px;
+}
+
+.ports-search {
+  height: 30px;
+  width: 260px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  user-select: text;
+}
+
+.ports-search::placeholder {
+  color: var(--text-3);
+}
+
+.ports-hint {
+  flex: none;
+  padding: 7px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.ports-grid {
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+}
+
+.ports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ports-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 34px;
+  padding: 0 12px;
+  text-align: left;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ports-table td {
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.ports-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.ports-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ports-col-proto { width: 72px; }
+.ports-col-addr { width: 180px; }
+.ports-col-port { width: 76px; }
+.ports-col-state { width: 128px; }
+.ports-col-pid { width: 76px; }
+.ports-col-action { width: 92px; }
+
+.ports-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ports-port {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ports-name {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.ports-state {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.ports-state--listen {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ports-kill-copy {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 11px;
+  color: var(--text-2);
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.ports-kill-copy:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.ports-empty {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
