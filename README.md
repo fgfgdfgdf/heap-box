@@ -11,23 +11,24 @@
 
 ## 功能一览
 
-| 工具 | 功能 |
-| --- | --- |
-| **JSON 工具**（默认页） | 格式化（可折叠语法树、2/4 空格或 Tab 缩进、展开/折叠全部）、压缩、转义、反转义；语法高亮与错误行列定位 |
-| **时间戳转换** | 秒 / 毫秒时间戳 ↔ 日期时间字符串，自动识别单位，支持本地时间、UTC 与 ISO 格式 |
-| **Base64 编解码** | UTF-8 文本与 Base64 双向转换，支持 URL 安全字符集，解码自动处理空白与补位 |
-| **URL 编解码** | URL 或参数值编码/解码，可保留 URL 结构，解码时可将 `+` 视为空格 |
-| **哈希计算** | MD5 / SHA-1 / SHA-256 / SHA-512，支持文本与文件输入，大写选项与逐行复制 |
-| **正则测试** | 实时匹配与替换，支持 `g i m s u` 标志、高亮预览、编号与命名捕获组 |
-| **Cron 计算** | 解析 5 字段 Cron 表达式（含 `* , - / ?` 与缩写），计算接下来 5 / 10 / 20 / 50 次执行时间，附带常用预设 |
+<p align="center">
+  <img src="docs/screenshots/json.png" alt="JSON 工具" width="860">
+</p>
 
-## 界面与体验
+<p align="center">
+  <img src="docs/screenshots/timestamp.png" alt="时间戳转换" width="420">
+  <img src="docs/screenshots/base64.png" alt="Base64 编解码" width="420">
+</p>
 
-- **扁平化设计**：1px 描边、无阴影渐变，支持浅色 / 深色主题切换并自动记忆。
-- **无边框窗口**：自定义标题栏（最小化 / 最大化 / 关闭）+ 左侧导航；默认打开 JSON 工具。
-- **统一交互**：左输入 / 右输出双栏，输入与输出字符数实时显示，各自带一键复制；支持示例、清空与 100 ms 防抖实时计算。
-- **状态保留**：切换工具时保留各页面的输入内容。
-- **最小权限**：精简的 Tauri capability 与 CSP 配置，无多余系统权限。
+<p align="center">
+  <img src="docs/screenshots/url.png" alt="URL 编解码" width="420">
+  <img src="docs/screenshots/hash.png" alt="哈希计算" width="420">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/regex.png" alt="正则测试" width="420">
+  <img src="docs/screenshots/cron.png" alt="Cron 计算" width="420">
+</p>
 
 ## 技术栈
 
@@ -80,14 +81,10 @@ npm run build:exe
 └── package.json
 ```
 
-## 如何新增工具
-
-1. 在 `src/js/tools/` 新建模块，导出 `view()`（返回页面 HTML）与 `mount(root)`（绑定事件与计算逻辑）。
-2. 在 `src/js/tools.js` 的 `tools` 数组中追加 `{ id, name, desc, icon, view, mount }`。
-3. 如需新图标，在 `src/js/icons.js` 中添加对应的内联 SVG；布局可直接复用 `json-tool.css` 中的双栏样式。
-
-路由与侧边栏会自动根据注册表生成，无需修改 `main.js`。
-
 ## 隐私说明
 
 本项目不含任何遥测、账号或网络请求；输入内容仅在本地内存中处理，不会写入磁盘或发送到外部服务器。
+
+## License
+
+本项目基于 [MIT License](LICENSE) 开源。
