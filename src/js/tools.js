@@ -12,6 +12,7 @@ import * as regexTool from './tools/regex.js';
 import * as hashTool from './tools/hash.js';
 import * as cronTool from './tools/cron.js';
 import * as portsTool from './tools/ports.js';
+import * as portTestTool from './tools/port-test.js';
 
 export const tools = [
   {
@@ -77,5 +78,13 @@ export const tools = [
     icon: 'network',
     view: portsTool.view,
     mount: portsTool.mount,
+  },
+  {
+    id: 'port-test',
+    name: '端口测试',
+    desc: '开放 TCP/UDP 端口，显示并回显收到的字符',
+    icon: 'radio',
+    view: portTestTool.view,
+    mount: portTestTool.mount,
   },
 ];

@@ -1,0 +1,91 @@
+/* ============================================================
+   端口测试页：开放 TCP/UDP 端口，实时显示并回显收到的数据
+   ============================================================ */
+.pt-page {
+  gap: 10px;
+}
+
+.pt-input {
+  height: 30px;
+  width: 100px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  user-select: text;
+}
+
+.pt-input:disabled,
+.select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pt-primary {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pt-primary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pt-primary.is-running {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.pt-log {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  user-select: text;
+}
+
+.pt-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 14px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.pt-line:hover {
+  background: var(--hover);
+}
+
+.pt-time,
+.pt-meta {
+  flex: none;
+  color: var(--text-3);
+}
+
+.pt-text {
+  color: var(--text);
+}
+
+.pt-line--info .pt-text {
+  color: var(--text-2);
+}
+
+.pt-line--error .pt-text {
+  color: var(--danger);
+}
+
+.pt-line--recv .pt-meta {
+  color: var(--accent);
+}
