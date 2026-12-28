@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>heapbox</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <link rel="stylesheet" href="./styles/json-tool.css" />
+    <link rel="stylesheet" href="./styles/result-rows.css" />
+    <link rel="stylesheet" href="./styles/regex-tool.css" />
+    <link rel="stylesheet" href="./styles/cron-tool.css" />
+    <link rel="stylesheet" href="./styles/hash-tool.css" />
+    <!-- 在首帧绘制前确定主题，避免闪烁 -->
+    <script src="./js/theme.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar" data-tauri-drag-region>
+        <div class="titlebar__brand" data-tauri-drag-region>
+          <img class="titlebar__logo" src="./assets/logo.svg" alt="" draggable="false" />
+          <span class="titlebar__name">heapbox</span>
+        </div>
+
+        <div class="titlebar__controls">
+          <button class="winbtn" id="win-min" type="button" aria-label="最小化" title="最小化">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M0 5.5h10" stroke="currentColor" stroke-width="1" fill="none" />
+            </svg>
+          </button>
+          <button class="winbtn" id="win-max" type="button" aria-label="最大化" title="最大化">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1" fill="none" />
+            </svg>
+          </button>
+          <button class="winbtn winbtn--close" id="win-close" type="button" aria-label="关闭" title="关闭">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M0.5 0.5l9 9M9.5 0.5l-9 9" stroke="currentColor" stroke-width="1" fill="none" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="body">
+        <aside class="sidebar">
+          <nav class="nav" id="nav" aria-label="工具导航"></nav>
+
+          <div class="sidebar__footer">
+            <button class="theme-btn" id="theme-toggle" type="button" title="切换外观"></button>
+            <div class="sidebar__meta" id="app-meta">v0.1.0</div>
+          </div>
+        </aside>
+
+        <main class="main">
+          <section class="page-body" id="view" tabindex="-1"></section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

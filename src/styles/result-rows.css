@@ -1,0 +1,42 @@
+/* ============================================================
+   结果行（时间戳 / 哈希 / Cron 共用）
+   ============================================================ */
+.result-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-row:last-child {
+  border-bottom: 0;
+}
+
+.result-row__label {
+  flex: none;
+  width: 104px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.result-row__value {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow-x: auto;
+  user-select: text;
+}
+
+.result-row .pane__copy {
+  flex: none;
+}

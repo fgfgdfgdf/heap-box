@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+
+# misc
+.workbuddy/
+*.log
+.DS_Store
+Thumbs.db

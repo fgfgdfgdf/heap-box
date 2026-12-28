@@ -1,0 +1,337 @@
+/* ============================================================
+   JSON 工具页：操作栏 + 左右分栏（输入 / 输出）+ 可折叠节点树
+   ============================================================ */
+body[data-page="json"] .page-body,
+body[data-page="timestamp"] .page-body,
+body[data-page="base64"] .page-body,
+body[data-page="url"] .page-body,
+body[data-page="regex"] .page-body,
+body[data-page="hash"] .page-body,
+body[data-page="cron"] .page-body {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tool-page {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 28px 18px;
+}
+
+/* ---------- 顶部工具栏 ---------- */
+.toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar__group,
+.toolbar__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar__label {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.segmented__btn {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.segmented__btn:hover {
+  color: var(--text);
+}
+
+.segmented__btn.is-active {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn,
+.select {
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-family: inherit;
+}
+
+.btn {
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.select {
+  padding: 0 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.status {
+  flex: none;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.status.is-error {
+  color: var(--danger);
+}
+
+/* ---------- 左右分栏 ---------- */
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pane__head {
+  flex: none;
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.pane__head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pane__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.pane__copy {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 11px;
+  color: var(--text-2);
+  transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+
+.pane__copy:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.pane__copy:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pane__editor,
+.pane__output {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  tab-size: 2;
+  overflow: auto;
+  user-select: text;
+}
+
+.pane__editor::placeholder {
+  color: var(--text-3);
+}
+
+.pane__code {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.pane__empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--text-3);
+  user-select: none;
+}
+
+.pane__error {
+  padding: 4px 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--danger);
+}
+
+.clipboard-tmp {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  opacity: 0;
+}
+
+/* ---------- 可折叠 JSON 树 ---------- */
+.jtree {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.jhead,
+.jclose {
+  white-space: nowrap;
+}
+
+.jhead {
+  display: flex;
+  align-items: center;
+}
+
+.jtoggle {
+  flex: none;
+  width: 16px;
+  height: 19px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.jtoggle:hover {
+  color: var(--accent);
+}
+
+.jnode.is-collapsed > .jhead > .jtoggle {
+  transform: rotate(-90deg);
+}
+
+.jnode.is-collapsed > .jbody,
+.jnode.is-collapsed > .jclose {
+  display: none;
+}
+
+.jnode:not(.is-collapsed) > .jhead > .jsummary {
+  display: none;
+}
+
+.jbody {
+  padding-left: 18px;
+}
+
+.jsummary {
+  margin-left: 4px;
+  font-size: 11.5px;
+  color: var(--text-3);
+  user-select: none;
+}
+
+.jbrace,
+.jpunct {
+  color: var(--text-3);
+}
+
+.jkey {
+  color: var(--json-key);
+}
+
+.j-string {
+  color: var(--json-string);
+}
+
+.j-number {
+  color: var(--json-number);
+}
+
+.j-boolean {
+  color: var(--json-bool);
+}
+
+.j-null {
+  color: var(--json-null);
+}

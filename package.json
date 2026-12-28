@@ -1,0 +1,16 @@
+{
+  "name": "heapbox",
+  "private": true,
+  "version": "0.1.0",
+  "description": "简洁、轻量的 Windows 桌面应用",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:exe": "tauri build --no-bundle",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

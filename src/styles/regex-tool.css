@@ -1,0 +1,163 @@
+/* ============================================================
+   正则测试工具页：表达式栏 + 匹配高亮 / 捕获组
+   ============================================================ */
+:root {
+  --regex-hit: rgba(37, 99, 235, 0.16);
+  --regex-hit-alt: rgba(13, 148, 136, 0.18);
+}
+
+:root[data-theme="dark"] {
+  --regex-hit: rgba(79, 140, 255, 0.28);
+  --regex-hit-alt: rgba(52, 211, 153, 0.24);
+}
+
+.input {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.regex-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.regex-bar__input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.regex-bar__flags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flag {
+  font-size: 12px;
+}
+
+.flag__char {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ---------- 匹配高亮与结果 ---------- */
+.regex-preview {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: text;
+}
+
+.regex-preview__empty {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+}
+
+.regex-hit {
+  padding: 1px 0;
+  border-radius: 2px;
+  background: var(--regex-hit);
+  color: var(--text);
+}
+
+.regex-hit--alt {
+  background: var(--regex-hit-alt);
+}
+
+.regex-results {
+  display: flex;
+  flex-direction: column;
+}
+
+.regex-item {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.regex-item:last-child {
+  border-bottom: 0;
+}
+
+.regex-item__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.regex-item__no {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.regex-item__value {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  word-break: break-all;
+  user-select: text;
+}
+
+.regex-item__pos {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.regex-item__groups {
+  margin-top: 4px;
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.regex-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.regex-group span {
+  flex: none;
+  min-width: 42px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.regex-group code {
+  color: var(--text-2);
+  word-break: break-all;
+  user-select: text;
+}
